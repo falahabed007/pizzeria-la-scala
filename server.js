@@ -1768,10 +1768,7 @@ function pdfBarRechnung(doc, barOrders, barStats, zeitraum) {
   doc.y = addrY + 38;
   doc.font('Helvetica').fontSize(8.5).fillColor('#888').text(`Zeitraum: ${zeitraum}`, PDF_M, doc.y);
   doc.y += 12;
-  const hy = doc.y;
-  doc.rect(PDF_M, hy, PDF_W, 16).fill('#fef9e7');
-  doc.font('Helvetica').fontSize(7.5).fillColor('#7a5c00').text('Interne Übersicht – keine Rechnung. Nur Barzahlungen; Stripe-Gebühren wurden bereits beim Checkout einbehalten.', PDF_M+6, hy+4, { width:PDF_W-12 });
-  doc.y = hy + 16 + 6;
+  doc.y += 4;
   doc.moveTo(PDF_M, doc.y).lineTo(PDF_M+PDF_W, doc.y).strokeColor('#333').lineWidth(1).stroke(); doc.y += 4;
   const th = doc.y;
   doc.rect(PDF_M, th, PDF_W, 16).fill('#1a1a2e');
