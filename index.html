@@ -806,6 +806,11 @@
     .merken-loeschen { margin: 6px 0 0 26px; padding: 4px 0; border: 0; background: none; color: var(--lascala-rot); font: inherit; font-size: 13px;
         text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
     .merken-loeschen[hidden] { display: none; }
+    /* Häkchen „Angebote per E-Mail“ (werbung.js), aussehen wie „Für nächstes Mal merken“ */
+    .werbung-feld[hidden] { display: none; }
+    .werbung-info { margin: 5px 0 0 26px; font-size: 12.5px; line-height: 1.5; color: var(--lascala-schrift-leise); }
+    .werbung-mehr { display: inline; padding: 0; border: 0; background: none; color: var(--lascala-rot); font: inherit; font-weight: bold;
+        text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
     .merken-weg { display: inline-block; margin: 6px 0 0 26px; font-size: 13px; color: var(--lascala-gruen); }
     /* Formular: Pflicht-Hinweis, Meldung am Feld, Zahlart-Kacheln (formular.js) */
     .pflicht-hinweis { margin: 16px 0 10px; font-size: 12.5px; color: var(--lascala-schrift-leise); }
@@ -2795,6 +2800,15 @@ function toggleMobileMenu() {
           <button type="button" id="c-merken-loeschen" class="merken-loeschen" hidden>Gemerkte Daten löschen</button>
         </div>
 
+        <!-- OPT:WERBUNG – Angebote per E-Mail, standardmäßig aus; Häkchentext und Erläuterung setzt werbung.js -->
+        <div class="merken-feld werbung-feld" id="werbung-feld" hidden>
+          <label class="merken-haken">
+            <input type="checkbox" id="c-werbung" name="werbung" aria-describedby="c-werbung-info">
+            <span id="c-werbung-text"></span>
+          </label>
+          <p class="werbung-info" id="c-werbung-info"></p>
+        </div>
+
         <div id="final-summary" style="background:var(--lascala-flaeche);padding:14px;border-radius:10px;margin-bottom:14px;font-size:13px;line-height:1.8;border:1px dashed var(--lascala-rahmen);"></div>
 
         <!-- AGB + Datenschutz Pflicht-Checkboxen -->
@@ -3114,6 +3128,7 @@ async function processOrder() {
                     total:       finalTotal,
                     mode:        currentSelection === 'delivery' ? 'lieferung' : 'abholung',
                     note:        notiz,
+                    ...(window.Werbung ? Werbung.feld() : {}),   // OPT:WERBUNG
                     customer: {
                         first:  vorname,
                         last:   nachname,
@@ -3166,6 +3181,7 @@ async function processOrder() {
                 mode: barMode,
                 payment: 'bar',
                 note: notiz,
+                ...(window.Werbung ? Werbung.feld() : {}),   // OPT:WERBUNG
                 customer: { first: vorname, last: nachname, email: email, phone: telefon, street: strasse2, house: hausnr2, city: cityLabel2 }
             })
         });
@@ -5614,9 +5630,15 @@ body.modal-open {
     felder: { vorname: 'c-vorname', nachname: 'c-nachname', telefon: 'c-telefon', email: 'c-email',
               strasse: 'c-strasse', hausnummer: 'c-hausnummer' },
     zahlung: 'c-zahlung', kacheln: 'zahlart-kacheln',
+    werbung: 'c-werbung',   // OPT:WERBUNG – Meldung am E-Mail-Feld, wenn „Angebote per E-Mail“ gesetzt ist
     bevorzugt: function() { return window.Merken && Merken.gemerkteZahlart ? Merken.gemerkteZahlart() : ''; },
     angetippt: function() { if (window.Merken && Merken.zahlartAngefasst) Merken.zahlartAngefasst(); }
   });
+</script>
+<!-- OPT:WERBUNG – Häkchen „Angebote per E-Mail“ (Bestätigungs-Mail und Abmeldung am eigenen Server) -->
+<script src="werbung.js"></script>
+<script>
+  if (window.Werbung) Werbung.starten({ feld: 'werbung-feld', haken: 'c-werbung', text: 'c-werbung-text', info: 'c-werbung-info' });
 </script>
 <!-- OPT:BELIEBT – meistbestellte Gerichte vor der ersten Kategorie -->
 <script src="beliebt.js"></script>
