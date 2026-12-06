@@ -19,6 +19,8 @@
     <meta property="og:url" content="https://pizzerialascala.de/">
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#d32027">
+    <link rel="icon" href="img/app/symbol-192.png" sizes="192x192" type="image/png">
+    <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="La Scala">
     <script type="application/ld+json">
     {
@@ -842,6 +844,11 @@
     .beliebt-desc:empty { display: none; }
     .beliebt-fuss { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 6px; }
     .beliebt-preis { color: var(--lascala-akzent); font: 700 15.5px/1.2 Arial, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    /* Tipp im Bestätigungsfenster (app-tipp.js) */
+    .app-tipp { margin: -6px 0 18px; padding: 12px 14px; border: 1px dashed var(--lascala-rahmen); border-radius: 10px; text-align: left;
+        font-size: 13px; line-height: 1.5; color: var(--lascala-schrift-leise); }
+    .app-tipp[hidden] { display: none; }
+    .app-tipp strong { color: var(--lascala-schrift); }
     .beliebt-plus { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
         background: var(--lascala-akzent); color: var(--lascala-auf-akzent); font: 400 21px/1 Arial, sans-serif; }
     </style>
@@ -2704,6 +2711,8 @@ function toggleMobileMenu() {
             <div id="dankeOrderId" style="font-size:22px; font-weight:bold; color:var(--lascala-rot);"></div>
         </div>
         <div id="dankeText" style="background:var(--lascala-flaeche); border-radius:10px; padding:14px; margin-bottom:20px; color:var(--lascala-schrift); font-size:13.5px; line-height:1.6; text-align:left;"></div>
+        <!-- OPT:APP – Tipp „als Symbol auf den Startbildschirm“ (app-tipp.js), nicht wenn die Seite schon als App läuft -->
+        <p id="app-tipp" class="app-tipp" hidden></p>
         <button id="dankeCloseBtn" onclick="dankeSchliessen()" style="display:none; background:var(--lascala-akzent-2); color:var(--lascala-auf-akzent); border:none; border-radius:10px; padding:14px 30px; font-size:15px; font-weight:bold; cursor:pointer; width:100%;">
             Alles klar, danke!
         </button>
@@ -3232,6 +3241,7 @@ function zeigeWarten() {
 }
 
 function starteWarten(daten) {
+    if (window.AppTipp) AppTipp.zeigen();   // OPT:APP
     warteDaten = daten;
     warteStart = Date.now();
     document.getElementById('dankeOrderId').textContent = daten && daten.num ? '#' + String(daten.num).replace(/^#/, '') : '–';
@@ -3285,6 +3295,7 @@ async function warteTick() {
             'Zahlung wird geprüft…', '');
     } else if (d.status === 'cancelled') {
         stoppeWarten();
+        if (window.AppTipp) AppTipp.verbergen();   // OPT:APP
         const grund = d.cancelReason ? '<br><br>Grund: <em>' + d.cancelReason + '</em>' : '';
         zeigeBestellZustand('', 'Bestellung abgelehnt',
             'Leider konnte deine Bestellung nicht angenommen werden.' + grund
@@ -5611,6 +5622,11 @@ body.modal-open {
 <script src="beliebt.js"></script>
 <script>
   if (window.Beliebt) Beliebt.starten({ backend: window.FLUEVATE_BACKEND, abschnitt: 'beliebt' });
+</script>
+<!-- OPT:APP – Tipp „als Symbol auf den Startbildschirm“ nach der Bestellung (Manifest und Symbole im SEO-Block) -->
+<script src="app-tipp.js"></script>
+<script>
+  if (window.AppTipp) AppTipp.starten({ ziel: 'app-tipp' });
 </script>
 <!-- OPT:MERKEN – „Wie letztes Mal“ über der Karte und „Für nächstes Mal merken“ im Formular -->
 <script src="merken.js"></script>
