@@ -183,3 +183,18 @@ test('Anschlussstellen: Seite meldet drei Ereignisse, liest nichts über das Ger
   const srv = fs.readFileSync(path.join(wurzel, 'zaehlung-server.js'), 'utf8');
   assert.doesNotMatch(srv, /req\.ip|x-forwarded-for|console\.log/i);
 });
+
+test('Knopf „Besuche von diesem Gerät nicht zählen“ an beiden Stellen des Datenschutztexts (Seite und Kundenkonto)', () => {
+  const lies = f => fs.readFileSync(path.join(wurzel, f), 'utf8');
+  for (const [datei, html] of [['index.html', index], ['account.html', lies('account.html')]]) {
+    assert.match(html, /<button type=["']button["'] data-zaehlung-schalter=["']{2}[^>]*>Besuche von diesem Gerät nicht zählen<\\?\/button>/, datei);   // im Fenster als JS-Text: <\/
+    assert.match(html, /<script src="zaehlung\.js"><\/script>/, datei);
+    if (datei !== 'index.html') assert.match(html, /Zaehlung\.schalterStarten\(\{ schluessel: 'lascalaNichtZaehlen' \}\)/, datei);
+    assert.match(html, /„Global Privacy Control“ oder „Do Not Track“/, datei);
+    assert.match(html, /lascalaNichtZaehlen/, datei);
+    assert.match(html, /„lascalaGemerkt“/, datei);
+    assert.match(html, /eigene Ergänzung \(Bestellseiten-Optimierung\)/, datei);
+    assert.doesNotMatch(html, /la-sonne|Abed Rachman Falah|Zur Goldbrede/, datei);
+  }
+  assert.deepEqual(Z.TEXT_SCHALTER, { aus: 'Besuche von diesem Gerät nicht zählen', an: 'Besuche von diesem Gerät wieder zählen' });
+});

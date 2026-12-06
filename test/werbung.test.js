@@ -288,6 +288,11 @@ test('Anschlussstellen: Seite, Server, Pages', () => {
   // La Scala: Pages veröffentlicht das ganze Repo (keine Erlaubt-Liste), werbung.js liegt im Repo
   assert.match(yml, /path: '\.'/);
   assert.ok(fs.existsSync(path.join(wurzel, 'werbung.js')));
+  // Abschnitt im Datenschutztext (Seite und Kundenkonto), auf den „Datenschutzerklärung“ am Häkchen springt
+  for (const f of ['index.html', 'account.html']) {
+    assert.match(lies(f), new RegExp('<h4[^>]*>' + W.TEXTE.datenschutzAbschnitt + '<\\\\?/h4>'), f);
+    assert.match(lies(f), /Angebote und Aktionen von Pizzeria La Scala per E-Mail erhalten/, f);
+  }
 });
 
 // ─── Routen mit echtem Express und einem Speicher, der nur mitschreibt ─────────────
