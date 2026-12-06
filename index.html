@@ -5640,6 +5640,12 @@ body.modal-open {
 <script>
   if (window.Werbung) Werbung.starten({ feld: 'werbung-feld', haken: 'c-werbung', text: 'c-werbung-text', info: 'c-werbung-info' });
 </script>
+<!-- OPT:WERKZEUG – Link „Datenschutzerklärung“ in den Aktions-Mails (…/#datenschutz) öffnet den Datenschutztext -->
+<script>
+  window.addEventListener('load', function() {
+    if (location.hash === '#datenschutz' && typeof openLegal === 'function') openLegal('datenschutz');
+  });
+</script>
 <!-- OPT:BELIEBT – meistbestellte Gerichte vor der ersten Kategorie -->
 <script src="beliebt.js"></script>
 <script>
