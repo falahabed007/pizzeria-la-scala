@@ -805,6 +805,22 @@
         text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
     .merken-loeschen[hidden] { display: none; }
     .merken-weg { display: inline-block; margin: 6px 0 0 26px; font-size: 13px; color: var(--lascala-gruen); }
+    /* Formular: Pflicht-Hinweis, Meldung am Feld, Zahlart-Kacheln (formular.js) */
+    .pflicht-hinweis { margin: 16px 0 10px; font-size: 12.5px; color: var(--lascala-schrift-leise); }
+    #checkoutModal .feld-fehler { border-color: var(--lascala-rot) !important; box-shadow: 0 0 0 1px var(--lascala-rot); }
+    .feld-meldung { margin: -4px 0 10px; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--lascala-rot); }
+    #checkoutModal select.zahlart-wahrheit { display: none !important; }
+    .zahlart-kacheln { display: grid; gap: 8px; margin: 0 0 12px; }
+    .zahlart-kacheln[hidden] { display: none; }
+    .zahlart-kachel { position: relative; display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 14px; box-sizing: border-box;
+        border: 1px solid var(--lascala-rahmen); border-radius: 8px; background: var(--lascala-flaeche); cursor: pointer; }
+    .zahlart-kachel:hover { background: var(--lascala-flaeche-2); }
+    .zahlart-kachel.gewaehlt { border-color: var(--lascala-akzent); background: var(--lascala-flaeche-2); box-shadow: inset 0 0 0 1px var(--lascala-akzent); }
+    .zahlart-kachel input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--lascala-akzent); cursor: pointer; }
+    .zahlart-kachel:focus-within { outline: 3px solid var(--lascala-akzent); outline-offset: 2px; }
+    .zahlart-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .zahlart-text strong { font-size: 15px; font-weight: 700; color: var(--lascala-schrift); }
+    .zahlart-text small { font-size: 12.5px; color: var(--lascala-schrift-leise); }
     </style>
 </head>
 <body>
@@ -2677,19 +2693,21 @@ function toggleMobileMenu() {
 
         <div id="checkout-customer-banner" style="display:none; background:var(--lascala-flaeche); border:1px solid var(--lascala-akzent); border-radius:8px; padding:8px 12px; margin-bottom:12px; font-size:13px; color:var(--lascala-rot);"></div>
 
-        <div style="display:flex; gap:10px; margin: 20px 0 10px 0;">
-            <input type="text" id="c-vorname" placeholder="Vorname" style="width:50%; padding:12px; border:1px solid var(--lascala-rahmen); border-radius:8px;">
-            <input type="text" id="c-nachname" placeholder="Nachname" style="width:50%; padding:12px; border:1px solid var(--lascala-rahmen); border-radius:8px;">
+        <!-- OPT:FORMULAR – Felder mit name/autocomplete/inputmode/enterkeyhint, Pflicht mit * (formular.js prüft am Feld) -->
+        <p class="pflicht-hinweis">Felder mit * brauchen wir für deine Bestellung.</p>
+        <div style="display:flex; gap:10px; margin: 0 0 10px 0;">
+            <input type="text" id="c-vorname" name="vorname" placeholder="Vorname *" aria-label="Vorname" required aria-required="true" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" style="width:50%; padding:12px; border:1px solid var(--lascala-rahmen); border-radius:8px;">
+            <input type="text" id="c-nachname" name="nachname" placeholder="Nachname *" aria-label="Nachname" required aria-required="true" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" style="width:50%; padding:12px; border:1px solid var(--lascala-rahmen); border-radius:8px;">
         </div>
-        <input type="tel" id="c-telefon" placeholder="Telefonnummer *" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--lascala-rahmen); border-radius:8px; box-sizing:border-box;">
-        <input type="email" id="c-email" placeholder="E-Mail (für Bestellbestätigung)" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--lascala-rahmen); border-radius:8px; box-sizing:border-box;">
+        <input type="tel" id="c-telefon" name="telefon" placeholder="Telefonnummer *" aria-label="Telefonnummer" required aria-required="true" autocomplete="tel" inputmode="tel" enterkeyhint="next" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--lascala-rahmen); border-radius:8px; box-sizing:border-box;">
+        <input type="email" id="c-email" name="email" placeholder="E-Mail * (für die Bestellbestätigung)" aria-label="E-Mail für die Bestellbestätigung" required aria-required="true" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--lascala-rahmen); border-radius:8px; box-sizing:border-box;">
         
         <div id="address-fields">
-            <input type="text" id="c-strasse" placeholder="Straße" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--lascala-rahmen); border-radius:8px; box-sizing: border-box;">
-            <input type="text" id="c-hausnummer" placeholder="Hausnummer" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--lascala-rahmen); border-radius:8px; box-sizing: border-box;">
+            <input type="text" id="c-strasse" name="strasse" placeholder="Straße *" aria-label="Straße" required aria-required="true" autocomplete="address-line1" autocapitalize="words" enterkeyhint="next" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--lascala-rahmen); border-radius:8px; box-sizing: border-box;">
+            <input type="text" id="c-hausnummer" name="hausnummer" placeholder="Hausnummer *" aria-label="Hausnummer" required aria-required="true" autocomplete="off" inputmode="text" enterkeyhint="next" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--lascala-rahmen); border-radius:8px; box-sizing: border-box;">
             
             <div style="margin-bottom:5px; font-size:12px; color:var(--lascala-schrift-leise);">Liefergebiet wählen:</div>
-            <select id="c-stadt" onchange="updateSummary()" style="width:100%; padding:12px; margin-bottom:20px; border:1px solid var(--lascala-rahmen); border-radius:8px; background:var(--lascala-flaeche); cursor:pointer;">
+            <select id="c-stadt" name="ort" autocomplete="address-level2" aria-label="Liefergebiet" onchange="updateSummary()" style="width:100%; padding:12px; margin-bottom:20px; border:1px solid var(--lascala-rahmen); border-radius:8px; background:var(--lascala-flaeche); cursor:pointer;">
                 <option value="selmbork">Selm-Bork (MBW: 12,00€ | Gebühr: 0,00€)</option>
                 <option value="suedkirchen">Südkirchen (MBW: 20,00€ | Gebühr: 0,00€)</option>
                 <option value="nordkirchen">Nordkirchen (MBW: 20,00€ | Gebühr: 0,00€)</option>
@@ -2700,11 +2718,16 @@ function toggleMobileMenu() {
         </div>
         
         <div style="font-weight:bold; font-size:14px; margin-bottom:5px;">Zahlungsmethode:</div>
-        <select id="c-zahlung" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--lascala-rahmen); border-radius:8px; background: var(--lascala-flaeche); cursor:pointer;" onchange="togglePaymentLogos()">
+        <select id="c-zahlung" name="zahlung" aria-label="Zahlungsmethode" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--lascala-rahmen); border-radius:8px; background: var(--lascala-flaeche); cursor:pointer;" onchange="togglePaymentLogos()">
             <option value="stripe">Online bezahlen (Stripe)</option>
             <option value="paypal">Online bezahlen (PayPal)</option>
             <option value="bar">Barzahlung bei Übergabe</option>
         </select>
+
+        <!-- OPT:FORMULAR – Zahlart als Kacheln (formular.js). Das Auswahlfeld darüber bleibt das
+             versteckte Wahrheitsfeld, das alle bisherigen Stellen lesen und setzen. Bei nur einer
+             Zahlart (La Scala: nur bar) bleiben die Kacheln weg und der Hinweis darunter steht da. -->
+        <div id="zahlart-kacheln" class="zahlart-kacheln" role="radiogroup" aria-label="Zahlungsmethode" hidden></div>
 
         <!-- Tritt an die Stelle des Auswahlfelds, solange nur bar bezahlt wird -->
         <div id="zahlung-hinweis" style="display:none;width:100%;padding:12px;margin-bottom:10px;
@@ -2728,7 +2751,7 @@ function toggleMobileMenu() {
           <span style="font-size:.65rem;color:var(--lascala-schrift-leise);">Bezahlen mit deinem PayPal-Konto</span>
         </div>
 
-        <textarea id="c-notiz" placeholder="Anmerkungen zur Bestellung (z.B. Nr. 53 ohne Spinat)" maxlength="300" style="width:100%; padding:12px; margin-bottom:14px; border:1px solid var(--lascala-rahmen); border-radius:8px; box-sizing:border-box; font-family:inherit; font-size:14px; resize:vertical; min-height:70px;"></textarea>
+        <textarea id="c-notiz" name="anmerkung" autocomplete="off" enterkeyhint="enter" placeholder="Anmerkungen zur Bestellung (z.B. Nr. 53 ohne Spinat)" maxlength="300" style="width:100%; padding:12px; margin-bottom:14px; border:1px solid var(--lascala-rahmen); border-radius:8px; box-sizing:border-box; font-family:inherit; font-size:14px; resize:vertical; min-height:70px;"></textarea>
         <!-- OPT:MERKEN – auf Wunsch Adresse und Bestellung auf diesem Gerät merken (merken.js) -->
         <div class="merken-feld">
           <label class="merken-haken">
@@ -2784,6 +2807,7 @@ function togglePaymentLogos() {
   if (!zahlung) return;
   if (logos)  logos.style.display  = zahlung.value === 'stripe' ? 'flex' : 'none';
   if (ppLogo) ppLogo.style.display = zahlung.value === 'paypal' ? 'flex' : 'none';
+  if (window.Formular && Formular.abgleichen) Formular.abgleichen();   // OPT:FORMULAR – Kacheln nachziehen
 }
 
 // ── Online-Zahlung abgeschaltet (Pizzeria La Scala) ───────────
@@ -2971,6 +2995,10 @@ async function processOrder() {
     const email = document.getElementById('c-email').value.trim();
     const zahlung = document.getElementById('c-zahlung').value;
     const notiz = document.getElementById('c-notiz').value.trim();
+
+    // OPT:FORMULAR – Pflichtangaben mit Meldung direkt am Feld (formular.js). Die alten
+    // Prüfungen darunter bleiben als Rückfall, falls formular.js nicht geladen ist.
+    if (window.Formular && !Formular.pruefenUndZeigen(currentSelection === 'delivery' ? 'lieferung' : 'abholung')) return;
 
     if (!vorname || !nachname) {
         alert("Bitte gib Vor- und Nachnamen ein.");
@@ -5542,6 +5570,17 @@ body.modal-open {
 <script src="zaehlung.js"></script>
 <script>
   if (window.Zaehlung) Zaehlung.starten({ backend: window.FLUEVATE_BACKEND, schluessel: 'lascalaNichtZaehlen' });
+</script>
+<!-- OPT:FORMULAR – Pflichtfelder am Feld prüfen, Zahlart als Kacheln -->
+<script src="formular.js"></script>
+<script>
+  if (window.Formular) Formular.starten({
+    felder: { vorname: 'c-vorname', nachname: 'c-nachname', telefon: 'c-telefon', email: 'c-email',
+              strasse: 'c-strasse', hausnummer: 'c-hausnummer' },
+    zahlung: 'c-zahlung', kacheln: 'zahlart-kacheln',
+    bevorzugt: function() { return window.Merken && Merken.gemerkteZahlart ? Merken.gemerkteZahlart() : ''; },
+    angetippt: function() { if (window.Merken && Merken.zahlartAngefasst) Merken.zahlartAngefasst(); }
+  });
 </script>
 <!-- OPT:MERKEN – „Wie letztes Mal“ über der Karte und „Für nächstes Mal merken“ im Formular -->
 <script src="merken.js"></script>
