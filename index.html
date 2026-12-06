@@ -2495,6 +2495,7 @@ function speiseInWarenkorb() {
         if (existing) { existing.qty = (existing.qty||1) + 1; existing.preis = preis * existing.qty; }
         else warenkorb.push({ id: Date.now(), name: name, preis: preis, basePreis: preis, qty: 1, extraDetails: extraDetails, note: itemNote });
         renderWarenkorb();
+        if (window.Zaehlung) Zaehlung.ereignis('warenkorb');   // OPT:ZAEHLUNG
         document.getElementById(activePopupId).style.display = 'none';
     }
 }
@@ -2754,6 +2755,7 @@ function openCheckoutModal() {
         addressFields.style.display = 'block';
     }
     updateSummary();
+    if (window.Zaehlung) Zaehlung.ereignis('formular');   // OPT:ZAEHLUNG
 }
 
 function closeCheckoutModal() {
@@ -5373,6 +5375,7 @@ body.modal-open {
     if (r.korb.length) {
       warenkorb = Nachbestellen.zusammenfuehren(warenkorb, r.korb);
       renderWarenkorb();
+      if (window.Zaehlung) Zaehlung.ereignis('warenkorb');   // OPT:ZAEHLUNG
     }
 
     const zeilen = [];
@@ -5412,6 +5415,13 @@ body.modal-open {
     var dot = document.getElementById('accountLoggedDot');
     if (dot && localStorage.getItem('customerToken')) dot.style.display = 'block';
   });
+</script>
+
+<!-- OPT:ANSCHLUSS – Bausteine der Bestellseiten-Optimierung (je eigene Datei, hier nur angeschlossen) -->
+<!-- OPT:ZAEHLUNG – Besucher zählen ohne Cookies, nur Tagessummen am eigenen Server -->
+<script src="zaehlung.js"></script>
+<script>
+  if (window.Zaehlung) Zaehlung.starten({ backend: window.FLUEVATE_BACKEND, schluessel: 'lascalaNichtZaehlen' });
 </script>
 
 </body>
