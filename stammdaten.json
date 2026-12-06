@@ -34,5 +34,89 @@
     "auf_akzent": "#ffffff",
     "rot": "#ef5350",
     "gruen": "#66bb6a"
+  },
+  "_zeiten": "Aus dem Code (server.js calcAutoMode, Impressum in index.html): Mo und Mi-So 11:00-23:00 Uhr, Dienstag Ruhetag (ausser an Feiertagen in NRW, das kennt oeffnungszeiten_tage nicht). Lieferung 11:30-22:30 Uhr. lieferorte aus AREA_CONFIG in index.html.",
+  "oeffnungszeiten": "Mo und Mi-So 11:00-23:00 Uhr, Dienstag Ruhetag (ausser an Feiertagen). Lieferung 11:30-22:30 Uhr",
+  "oeffnungszeiten_tage": {
+    "mo": [
+      [
+        "11:00",
+        "23:00"
+      ]
+    ],
+    "di": [],
+    "mi": [
+      [
+        "11:00",
+        "23:00"
+      ]
+    ],
+    "do": [
+      [
+        "11:00",
+        "23:00"
+      ]
+    ],
+    "fr": [
+      [
+        "11:00",
+        "23:00"
+      ]
+    ],
+    "sa": [
+      [
+        "11:00",
+        "23:00"
+      ]
+    ],
+    "so": [
+      [
+        "11:00",
+        "23:00"
+      ]
+    ]
+  },
+  "lieferorte": [
+    {
+      "ort": "Selm-Bork",
+      "mbw": 12,
+      "gebuehr": 0
+    },
+    {
+      "ort": "Südkirchen",
+      "mbw": 20,
+      "gebuehr": 0
+    },
+    {
+      "ort": "Nordkirchen",
+      "mbw": 20,
+      "gebuehr": 0
+    },
+    {
+      "ort": "Vinnum",
+      "mbw": 20,
+      "gebuehr": 0
+    },
+    {
+      "ort": "Cappenberg",
+      "mbw": 20,
+      "gebuehr": 0
+    },
+    {
+      "ort": "Lüdinghausen",
+      "mbw": 20,
+      "gebuehr": 0
+    }
+  ],
+  "abholung": true,
+  "_seo": "Für seo-einsetzen.js (Titel, Beschreibung, Restaurant-Angaben für Google). kueche: Hauptgruppen der Karte (Menue/menu.json), die erste steht im Titel. Kein bild: die Seite hat noch kein eigenes Foto (nur Platzhalter-Banner der Vorlage). Kein logo: Der Wirt hat noch keins geliefert, app-symbole.py setzt dann den Anfangsbuchstaben auf palette.akzent. Fehlt ein Wert oder beginnt er mit FEHLT_, lässt der Generator die Angabe weg und meldet es.",
+  "seo": {
+    "kueche": [
+      "Pizza",
+      "Pasta",
+      "Salate",
+      "Baguettes",
+      "Schnitzel"
+    ]
   }
 }
