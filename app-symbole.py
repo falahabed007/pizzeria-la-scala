@@ -16,7 +16,7 @@ palette.akzent.
 
 Aufruf (braucht Pillow):  ~/.venvs/belege/bin/python app-symbole.py
 Danach node seo-einsetzen.js, damit Manifest und <link>-Zeilen die Symbole führen.
-Bei La Scala veröffentlicht Pages das ganze Repo, also auch dieses Skript (enthält nichts Geheimes).
+Nicht ausgeliefert (steht nicht auf der Erlaubt-Liste der Pages), nur die PNGs in img/app/.
 """
 import json
 import os

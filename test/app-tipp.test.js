@@ -53,8 +53,9 @@ test('Kopf: Manifest, Farbe und Symbole im SEO-Block, kein Service Worker', () =
   assert.match(block, /<link rel="apple-touch-icon" href="img\/app\/apple-touch-icon\.png">/);
   assert.match(block, /<link rel="icon" href="img\/app\/symbol-192\.png"/);
   assert.doesNotMatch(index, /serviceWorker/);
-  // La Scala: Pages veröffentlicht das ganze Repo, die Dateien müssen nur im Repo liegen
-  for (const f of ['manifest.webmanifest', 'app-tipp.js']) assert.ok(fs.existsSync(path.join(wurzel, f)), f);
+  const yml = fs.readFileSync(path.join(wurzel, '.github', 'workflows', 'deploy.yml'), 'utf8');
+  assert.match(yml, /\bmanifest\.webmanifest\b/);
+  assert.match(yml, /\bapp-tipp\.js\b/);
 });
 
 test('Tipp hängt im Bestätigungsfenster, erscheint nach dem Absenden, nicht als App', () => {

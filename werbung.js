@@ -26,7 +26,7 @@
 //               werbung: werbungDienst.versionAus(req.body) in beiden Bestellwegen,
 //               werbungDienst.nachBestellung(order) nach Barbestellung und an jeder Stelle,
 //               an der eine Online-Zahlung als bezahlt eingebucht wird.
-//   Pages       La Scala veröffentlicht das ganze Repo (werbung.js ist dabei).
+//   Pages       werbung.js steht auf der Erlaubt-Liste, werbung-server.js nicht.
 //
 // La Scala: Solange in stammdaten.json keine E-Mail des Ladens steht, fallen die Sätze mit
 // „schreiben Sie an {email}“ weg (…OhneEmail-Texte unten); sobald sie eingetragen ist, gilt

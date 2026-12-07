@@ -26,7 +26,7 @@
 //   index.html  <section id="beliebt" hidden> über der Karte (OPT:VOR-KARTE),
 //               <script src="beliebt.js"> und Beliebt.starten({…}) im Block OPT:ANSCHLUSS.
 //   server.js   require('./beliebt-server')(app, { Order, menuDatei }).
-//   Pages       La Scala veröffentlicht das ganze Repo (beliebt.js ist dabei).
+//   Pages       beliebt.js steht auf der Erlaubt-Liste, beliebt-server.js nicht.
 (function (wurzel) {
   'use strict';
 

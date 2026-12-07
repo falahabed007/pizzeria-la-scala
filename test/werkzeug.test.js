@@ -358,9 +358,8 @@ test('Anschlussstellen: server.js und Pages', () => {
   const server = fs.readFileSync(path.join(wurzel, 'server.js'), 'utf8');
   assert.match(server, /\/\/ OPT:WERKZEUG[^\n]*\n[^\n]*\nrequire\('\.\/werkzeug-server'\)\(app, \{ express, mongoose, Order, werbung: werbungDienst, FRONTEND \}\);/);
   assert.ok(server.indexOf("require('./werbung-server')") < server.indexOf("require('./werkzeug-server')"));
-  // La Scala: Pages veröffentlicht (noch) das ganze Repo, also auch werkzeug-server.js – darin steht kein
-  // Geheimnis, der Schlüssel kommt nur aus der Umgebung
-  assert.doesNotMatch(fs.readFileSync(path.join(wurzel, 'werkzeug-server.js'), 'utf8'), /WERKZEUG_SCHLUESSEL\s*=|Bearer [A-Za-z0-9]{20,}/);
+  const yml = fs.readFileSync(path.join(wurzel, '.github/workflows/deploy.yml'), 'utf8');
+  assert.doesNotMatch(yml, /werkzeug-server\.js/);
   // Link „Datenschutzerklärung“ der Aktions-Mails öffnet den Datenschutztext der Seite
   const index = fs.readFileSync(path.join(wurzel, 'index.html'), 'utf8');
   assert.match(index, /location\.hash === '#datenschutz' && typeof openLegal === 'function'\) openLegal\('datenschutz'\)/);

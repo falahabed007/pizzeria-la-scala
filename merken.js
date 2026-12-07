@@ -32,7 +32,7 @@
 //               Stripe/PayPal (bei La Scala abgeschaltet; ohne Token merkt die Seite nichts), Merken.zahlungsstand(d, token) in warteTick,
 //               Merken.zahlungAbgebrochen() bei ?payment=cancelled,
 //               Nachbestellen.inWarenkorb im Skript ERNEUT BESTELLEN.
-//   Pages       La Scala veröffentlicht das ganze Repo, merken.js ist damit dabei.
+//   Pages       merken.js steht auf der Erlaubt-Liste.
 (function (wurzel) {
   'use strict';
 

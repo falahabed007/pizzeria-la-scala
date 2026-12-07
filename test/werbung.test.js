@@ -285,9 +285,8 @@ test('Anschlussstellen: Seite, Server, Pages', () => {
   // Wachhund; PayPal: capture, Webhook)
   assert.equal((server.match(/werbungDienst\.nachBestellung\(/g) || []).length, 7);
   assert.doesNotMatch(server, /await werbungDienst\.nachBestellung/);
-  // La Scala: Pages veröffentlicht das ganze Repo (keine Erlaubt-Liste), werbung.js liegt im Repo
-  assert.match(yml, /path: '\.'/);
-  assert.ok(fs.existsSync(path.join(wurzel, 'werbung.js')));
+  assert.match(yml, /\bwerbung\.js\b/);
+  assert.doesNotMatch(yml, /werbung-server\.js/);
   // Abschnitt im Datenschutztext (Seite und Kundenkonto), auf den „Datenschutzerklärung“ am Häkchen springt
   for (const f of ['index.html', 'account.html']) {
     assert.match(lies(f), new RegExp('<h4[^>]*>' + W.TEXTE.datenschutzAbschnitt + '<\\\\?/h4>'), f);

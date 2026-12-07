@@ -122,6 +122,6 @@ test('Repo: index.html, robots.txt, sitemap.xml und manifest.webmanifest sind au
   // Ziel von "menu" gibt es auf der Seite
   assert.equal(ld.menu, 'https://pizzerialascala.de/#speisekarte');
   assert.match(index, /id="speisekarte"/);
-  // Die Pages-Aktion von La Scala veröffentlicht das ganze Repo (keine Erlaubt-Liste): die Dateien liegen im Repo
-  for (const f of ['robots.txt', 'sitemap.xml', 'manifest.webmanifest']) assert.ok(fs.existsSync(path.join(wurzel, f)), f);
+  const yml = fs.readFileSync(path.join(wurzel, '.github', 'workflows', 'deploy.yml'), 'utf8');
+  for (const f of ['robots.txt', 'sitemap.xml', 'manifest.webmanifest']) assert.match(yml, new RegExp(`\\b${f.replace('.', '\\.')}\\b`), f);
 });

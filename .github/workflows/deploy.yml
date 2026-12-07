@@ -27,10 +27,30 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      # Nur veroeffentlichen, was die Seiten im Browser laden (index.html, account.html,
+      # Rechtstexte stehen als Fenster in index.html). Servercode, package.json, Tests,
+      # Skripte, stammdaten.json und Menue/ bleiben draussen. Laedt eine Seite eine neue
+      # Datei, gehoert sie hier dazu (test/pages.test.js prueft das). Fehlt eine Datei,
+      # bricht cp den Lauf ab. In img/ bleiben nur Bilder (QUELLEN.md u. Ae. fliegen raus).
+      - name: Seite zusammenstellen (Erlaubt-Liste)
+        run: |
+          set -euo pipefail
+          mkdir _site
+          for f in index.html account.html config.js CNAME nachbestellen.js \
+                   zaehlung.js merken.js formular.js beliebt.js app-tipp.js werbung.js \
+                   manifest.webmanifest robots.txt sitemap.xml; do
+            cp "$f" _site/
+          done
+          for d in img fonts; do
+            cp -R "$d" _site/
+          done
+          find _site/img -type f ! \( -name '*.jpg' -o -name '*.jpeg' -o -name '*.png' -o -name '*.webp' -o -name '*.svg' \) -print -delete
+          find _site -type f | sort
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment
