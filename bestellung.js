@@ -29,6 +29,8 @@ const GESPERRTE_FELDER = [
   // Betrag rechnet die Route selbst; Rabatt und Gutschein gibt es bei
   // La Scala nicht, die Bestellseite schickt sie auch nicht.
   'total', 'discount', 'coupon',
+  // OPT:ZAEHLUNG – Herkunft: setzt nur der Server nach der Prüfung (zaehlung-server.js)
+  'herkunft',
 ];
 
 /**

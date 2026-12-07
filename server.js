@@ -13,6 +13,7 @@ const { webBestellungAusRequest } = require('./bestellung');
 const { kundenIdAusKopf } = require('./kundenkonto');
 const { kasseAnmerkung } = require('./kasse');
 const autoAnnahme = require('./auto-annahme');
+const ZaehlungServer = require('./zaehlung-server');   // OPT:ZAEHLUNG – Herkunft an der Bestellung
 require('dotenv').config();
 
 const app  = express();
@@ -197,7 +198,13 @@ const orderSchema = new mongoose.Schema({
   // OPT:WERBUNG – Häkchen „Angebote per E-Mail“: Wortlaut-Version (werbung.js), sonst leer.
   // Setzt nur der Server aus dem Rumpf (werbungDienst.versionAus).
   werbung:     String,
+  // OPT:ZAEHLUNG – grobe Herkunft der Web-Bestellung (Gruppe aus zaehlung.js, z. B. "chatgpt"),
+  // nur für die Auswertung im Werkzeug. Setzt nur der Server (ZaehlungServer.herkunftFuerBestellung),
+  // nicht bei Sec-GPC/DNT oder „nicht zählen“. select: false und herkunftVerbergen: geht an keine
+  // Ausgabe nach außen (Kasse, Kundenkonto, Mails, Berichte, Antworten).
+  herkunft:    ZaehlungServer.HERKUNFT_FELD,
 }, { timestamps: true });
+ZaehlungServer.herkunftVerbergen(orderSchema);   // OPT:ZAEHLUNG
 
 const Order = mongoose.model('Order', orderSchema);
 
@@ -570,6 +577,7 @@ app.post('/api/orders', async (req, res) => {
       ...auswahl.felder, orderNum, userId,
       total:    gesamt,
       werbung:  werbungDienst.versionAus(req.body),   // OPT:WERBUNG
+      herkunft: ZaehlungServer.herkunftFuerBestellung(req),   // OPT:ZAEHLUNG – geprüft, sonst leer
     });
     await order.save();
     werbungDienst.nachBestellung(order);   // OPT:WERBUNG – Bestätigungs-Mail, ohne await, wirft nie
@@ -671,6 +679,7 @@ app.post('/api/create-stripe-checkout', async (req, res) => {
       stripeSessionId: session.id, status: 'awaiting_payment',
       statusToken,
       werbung: werbungDienst.versionAus(req.body),   // OPT:WERBUNG – Mail erst nach der Zahlung
+      herkunft: ZaehlungServer.herkunftFuerBestellung(req),   // OPT:ZAEHLUNG – geprüft, sonst leer
     });
     await order.save();
     res.json({ url: session.url, orderNum });
@@ -776,6 +785,7 @@ app.post('/api/create-paypal-order', async (req, res) => {
       paypalOrderId: ppOrder.id, status: 'awaiting_payment',
       statusToken,
       werbung: werbungDienst.versionAus(req.body),   // OPT:WERBUNG – Mail erst nach der Zahlung
+      herkunft: ZaehlungServer.herkunftFuerBestellung(req),   // OPT:ZAEHLUNG – geprüft, sonst leer
     });
     await order.save();
     res.json({ url: approve?.href, orderNum });
