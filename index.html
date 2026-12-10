@@ -664,7 +664,8 @@
         bottom: 24px !important;
         right: 20px !important;
         top: auto !important;
-        z-index: 100001;
+        /* 09.12.2026: unter der Abdunklung (99990) und allen Fenstern, sonst verdeckt er „Jetzt bestellen“ */
+        z-index: 99980;
         background: var(--lascala-blue);
         color: var(--lascala-auf-akzent);
         border-radius: 50px;
@@ -4718,6 +4719,11 @@ document.readyState === 'loading'
 
     if (!sections.length || !wrap) return;
 
+    // 09.12.2026: Unterkante der Leiste = ihr Abstand oben (unter dem Kopf) + ihre Höhe, nicht nur die Höhe
+    function leisteUnten() {
+      return (parseFloat(getComputedStyle(wrap).top) || 0) + (wrap.offsetHeight || 52);
+    }
+
     // Smooth scroll with offset when nav link is clicked
     links.forEach(function(link) {
       link.addEventListener('click', function(e) {
@@ -4725,8 +4731,7 @@ document.readyState === 'loading'
         var id = link.getAttribute('href').replace('#', '');
         var target = document.getElementById(id);
         if (!target) return;
-        var navH = wrap.offsetHeight || 52;
-        var top = target.getBoundingClientRect().top + window.scrollY - navH - 10;
+        var top = target.getBoundingClientRect().top + window.scrollY - leisteUnten() - 10;
         window.scrollTo({ top: top, behavior: 'smooth' });
       });
     });
@@ -4736,7 +4741,6 @@ document.readyState === 'loading'
 
     function update() {
       var scrollY = window.scrollY;
-      var navH = wrap.offsetHeight || 52;
 
       // Show nav only once we've scrolled past the hero/info
       if (mainContainer) {
@@ -4749,7 +4753,7 @@ document.readyState === 'loading'
       }
 
       // Highlight active section
-      var offset = scrollY + navH + 30;
+      var offset = scrollY + leisteUnten() + 30; // 09.12.2026: passend zum Sprung (Überschrift 10 px unter der Leiste)
       var current = sections[0];
       for (var i = 0; i < sections.length; i++) {
         var elTop = sections[i].el.getBoundingClientRect().top + scrollY;
